@@ -49,8 +49,13 @@ def parse_requirement(line):
     if not stripped or stripped.startswith(_SKIP_PREFIXES):
         return None
     # A trailing comment is not part of the name.
+    if stripped.endswith("\\"):
+        return None
     if " #" in stripped:
         stripped = stripped.split(" #", 1)[0].strip()
+    # Check again after stripping comments
+    if stripped.endswith("\\"):
+        return None
     # Environment markers come after a semicolon, extras after a bracket,
     # version specifiers after a comparison operator. Cut at whichever
     # comes first.
