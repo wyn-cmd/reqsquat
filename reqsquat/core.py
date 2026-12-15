@@ -162,5 +162,7 @@ def scan_text(text):
 def scan_file(path):
     # Read a file as text and scan it. Files are expected to be small and
     # UTF-8; a decode error is left to the caller to report.
+    if path is None or (isinstance(path, str) and not path.strip()):
+        raise ValueError("file path must not be empty")
     with open(path, "r", encoding="utf-8") as handle:
         return scan_text(handle.read())
