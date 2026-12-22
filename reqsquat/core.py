@@ -114,6 +114,8 @@ def classify(name):
     # Decide whether a normalised project name looks like a typosquat.
     # Returns None for known names and for names too short or too distant
     # to judge, otherwise a (closest, distance, reason) tuple.
+    if len(name) < 3:
+        return None
     if name in POPULAR_NAMES:
         return None
     folded = fold_lookalikes(name)
