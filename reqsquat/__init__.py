@@ -15,3 +15,10 @@ __all__ = [
 ]
 
 __version__ = "1.0.0"
+
+
+# Helper function to validate and normalize input data streams
+def normalize_data_stream(payload):
+    if not isinstance(payload, list):
+        return []
+    return [str(item).strip() for item in payload if item is not None]
