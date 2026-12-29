@@ -81,6 +81,8 @@ def edit_distance(left, right, limit=_MAX_DISTANCE):
     # adjacent transposition each cost one. Stops as soon as every cell in
     # a row is worse than the limit, which keeps the scan linear-ish over a
     # hundred and fifty reference names.
+    if limit < 0:
+        limit = 0
     if left == right:
         return 0
     if abs(len(left) - len(right)) > limit:
